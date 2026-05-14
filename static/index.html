@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小建议 · 大改变</title>
+<style>
+:root {
+  --b-blue: #00A1D6;
+  --b-pink: #FB7299;
+  --bg: #F0F2F5;
+  --card-bg: #FFFFFF;
+  --text: #333;
+  --text-light: #888;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ---- Mascot ---- */
+.mascot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+  font-size: 120px;
+  user-select: none;
+}
+.mascot.l { left: -20px; bottom: 20px; }
+.mascot.r { right: -20px; top: 60px; }
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  padding: 32px 0 20px;
+}
+.header .icon {
+  display: inline-block;
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--b-blue), var(--b-pink));
+  border-radius: 16px;
+  font-size: 30px;
+  line-height: 56px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--b-blue), var(--b-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header p { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+
+/* ---- Card ---- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.card-header {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-header .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--b-pink);
+}
+
+/* ---- Form ---- */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #555;
+}
+.form-group label .req {
+  color: var(--b-pink);
+  margin-left: 2px;
+}
+.form-group label .opt {
+  color: var(--text-light);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+input[type="text"], textarea, select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #E5E5E5;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #FAFAFA;
+  outline: none;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  border-color: var(--b-blue);
+  box-shadow: 0 0 0 3px rgba(0,161,214,0.1);
+  background: #fff;
+}
+textarea { resize: vertical; min-height: 100px; }
+select { appearance: none; cursor: pointer; background: #FAFAFA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--b-pink), #ff6b8a);
+  color: #fff;
+  width: 100%;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(251,114,153,0.35); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ---- Archive ---- */
+.archive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 16px 24px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.archive-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.archive-count {
+  background: linear-gradient(135deg, var(--b-blue), var(--b-pink));
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.archive-arrow {
+  transition: transform 0.3s;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.archive-header.open .archive-arrow { transform: rotate(180deg); }
+
+#archiveBody { display: none; }
+#archiveBody.show { display: block; }
+
+.suggestion-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-top: 12px;
+  animation: fadeUp 0.3s ease;
+  position: relative;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.suggestion-card.highlight {
+  animation: pulse 1.5s ease;
+  box-shadow: 0 0 0 4px rgba(0,161,214,0.25);
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(0,161,214,0.25); }
+  50%      { box-shadow: 0 0 0 8px rgba(0,161,214,0.08); }
+}
+
+.s-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.s-card-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+.tag-manage   { background: #E8F7FC; color: #00A1D6; }
+.tag-ux       { background: #FFF0F4; color: #FB7299; }
+.tag-post     { background: #F0F5FF; color: #7C5CFC; }
+
+.s-card-meta {
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  gap: 12px;
+}
+.s-card-content {
+  font-size: 14px;
+  color: #444;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.s-card-dream {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #FFFAF0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #B08030;
+  border-left: 3px solid #F0C060;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-light);
+}
+.empty-state .empty-icon { font-size: 64px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+
+.loading-spinner {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  z-index: 999;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+  pointer-events: none;
+}
+@keyframes toastIn  { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } }
+@keyframes toastOut { to   { opacity: 0; transform: translateX(-50%) translateY(-10px); } }
+
+/* ---- Modal overlay ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px 24px 20px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.modal-icon { font-size: 48px; margin-bottom: 10px; }
+.modal-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.modal-desc { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+.modal-similar {
+  background: #FFF9DB;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #886000;
+  margin-bottom: 16px;
+  text-align: left;
+  max-height: 80px;
+  overflow: hidden;
+}
+.modal-btns { display: flex; gap: 10px; }
+.btn-outline {
+  flex: 1;
+  background: #fff;
+  border: 1.5px solid #DDD;
+  color: #555;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-outline:hover { border-color: var(--b-blue); color: var(--b-blue); }
+.btn-solid {
+  flex: 1;
+  background: var(--b-blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-solid:hover { background: #0093C4; }
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .container { padding: 12px 12px 32px; }
+  .card { padding: 20px 16px; }
+  .header { padding: 20px 0 12px; }
+  .mascot { font-size: 70px; }
+}
+</style>
+</head>
+<body>
+
+<div class="mascot l">🐾</div>
+<div class="mascot r">🌸</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="icon">💡</div>
+    <h1>小建议 · 大改变</h1>
+    <p>每一个想法，都可能让这里变得更好 ✨</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="card" id="formCard">
+    <div class="card-header"><span class="dot"></span> 写一条建议</div>
+    <form id="suggestionForm">
+      <div class="form-group">
+        <label>建议类型 <span class="req">*</span></label>
+        <select id="sType" required>
+          <option value="">请选择类型</option>
+          <option value="管理功能">管理功能</option>
+          <option value="用户体验">用户体验</option>
+          <option value="发帖功能">发帖功能</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>填写人 <span class="req">*</span></label>
+        <input type="text" id="sAuthor" placeholder="你的名字" maxlength="30" required>
+      </div>
+      <div class="form-group">
+        <label>建议内容 <span class="req">*</span></label>
+        <textarea id="sContent" placeholder="写下你的建议..." maxlength="2000" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>功能畅想 <span class="opt">（选填）</span></label>
+        <input type="text" id="sDream" placeholder="聊聊你理想中的功能是什么样～" maxlength="500">
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">✨ 提交建议</button>
+    </form>
+  </div>
+
+  <!-- Archive -->
+  <div class="archive-header" id="archiveToggle">
+    <div class="archive-header-left">
+      📋 建议存档 <span class="archive-count" id="archiveCount">0</span>
+    </div>
+    <span class="archive-arrow">▼</span>
+  </div>
+  <div id="archiveBody">
+    <div id="archiveList"></div>
+    <div id="archiveLoader" class="loading-spinner" style="display:none">正在加载...</div>
+  </div>
+
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<!-- Duplicate Modal -->
+<div class="modal-overlay" id="dupModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-icon">🔍</div>
+    <div class="modal-title">发现相似建议</div>
+    <div class="modal-desc">已有其他用户提交过类似内容（相似度 <span id="dupRatio"></span>%）</div>
+    <div class="modal-similar" id="dupContent"></div>
+    <div class="modal-btns">
+      <button class="btn-outline" id="dupViewBtn">📌 查看相似</button>
+      <button class="btn-solid" id="dupSkipBtn">✅ 仍然提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- state ----
+let currentPage = 1;
+let isLoading = false;
+let hasMore = true;
+let totalCount = 0;
+let pendingDup = null;   // stores the similar suggestion info
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// ---- toast ----
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('#toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ---- format time ----
+function fmtTime(ts) {
+  if (!ts) return '';
+  return ts.replace('T', ' ').slice(0, 16);
+}
+
+// ---- load archive ----
+async function loadArchive(page = 1, append = false) {
+  if (isLoading) return;
+  isLoading = true;
+  $('#archiveLoader').style.display = 'block';
+
+  try {
+    const resp = await fetch(`/api/suggestions?page=${page}&page_size=10`);
+    const data = await resp.json();
+    if (!data.ok) return;
+
+    totalCount = data.total;
+    hasMore = data.has_more;
+    $('#archiveCount').textContent = totalCount;
+
+    if (!append) $('#archiveList').innerHTML = '';
+
+    if (data.items.length === 0 && !append) {
+      $('#archiveList').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🐱</div>
+          <p>还没有建议哦～<br>快来写下第一条吧！</p>
+        </div>`;
+    } else {
+      data.items.forEach(item => {
+        const tagClass = item.type === '管理功能' ? 'tag-manage'
+                       : item.type === '用户体验' ? 'tag-ux'
+                       : 'tag-post';
+        const card = document.createElement('div');
+        card.className = 'suggestion-card';
+        card.id = 'sug-' + item.id;
+        card.innerHTML = `
+          <div class="s-card-top">
+            <span class="s-card-tag ${tagClass}">${escHtml(item.type)}</span>
+            <span class="s-card-meta">
+              <span>👤 ${escHtml(item.author)}</span>
+              <span>🕐 ${fmtTime(item.created_at)}</span>
+            </span>
+          </div>
+          <div class="s-card-content">${escHtml(item.content)}</div>
+          ${item.dream ? `<div class="s-card-dream">💭 功能畅想：${escHtml(item.dream)}</div>` : ''}
+        `;
+        $('#archiveList').appendChild(card);
+      });
+    }
+  } catch(e) {
+    console.error(e);
+  } finally {
+    isLoading = false;
+    $('#archiveLoader').style.display = 'none';
+    currentPage = page;
+  }
+}
+
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+// ---- infinite scroll (on archive body) ----
+$('#archiveBody').addEventListener('scroll', () => {
+  if (!hasMore || isLoading) return;
+  const el = $('#archiveBody');
+  if (el.scrollHeight - el.scrollTop - el.clientHeight < 80) {
+    loadArchive(currentPage + 1, true);
+  }
+});
+
+// ---- archive toggle ----
+$('#archiveToggle').addEventListener('click', () => {
+  const body = $('#archiveBody');
+  const toggle = $('#archiveToggle');
+  const isOpen = body.classList.toggle('show');
+  toggle.classList.toggle('open');
+  if (isOpen && currentPage === 1) {
+    loadArchive(1);
+  }
+  // set max-height for scroll
+  if (isOpen) {
+    body.style.maxHeight = '60vh';
+    body.style.overflowY = 'auto';
+  } else {
+    body.style.maxHeight = '';
+    body.style.overflowY = '';
+  }
+});
+
+// ---- form submit ----
+$('#suggestionForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const type = $('#sType').value.trim();
+  const author = $('#sAuthor').value.trim();
+  const content = $('#sContent').value.trim();
+  const dream = $('#sDream').value.trim();
+
+  if (!type) return toast('请选择建议类型');
+  if (!author) return toast('请填写你的名字');
+  if (!content) return toast('请填写建议内容');
+
+  const btn = $('#submitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ 正在提交...';
+
+  try {
+    const resp = await fetch('/api/suggestions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, author, content, dream })
+    });
+    const data = await resp.json();
+
+    if (!data.ok) {
+      toast(data.errors[0] || '提交失败');
+      return;
+    }
+
+    if (data.duplicate) {
+      // store the similar suggestion, show modal
+      pendingDup = data.similar;
+      const dup = data.similar;
+      $('#dupRatio').textContent = dup.ratio;
+      $('#dupContent').textContent = dup.content;
+      $('#dupModal').style.display = 'flex';
+      return;
+    }
+
+    // success
+    toast('🎉 建议提交成功！');
+    $('#sType').value = '';
+    $('#sAuthor').value = '';
+    $('#sContent').value = '';
+    $('#sDream').value = '';
+
+    // refresh archive if open
+    if ($('#archiveBody').classList.contains('show')) {
+      loadArchive(1);
+    } else {
+      // update archive count
+      totalCount++;
+      $('#archiveCount').textContent = totalCount;
+    }
+  } catch(err) {
+    toast('网络错误，请重试');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ 提交建议';
+  }
+});
+
+// ---- modal: view similar ----
+$('#dupViewBtn').addEventListener('click', () => {
+  $('#dupModal').style.display = 'none';
+
+  const dup = pendingDup;
+  if (!dup) return;
+
+  // force open archive
+  const body = $('#archiveBody');
+  const toggle = $('#archiveToggle');
+  body.classList.add('show');
+  toggle.classList.add('open');
+  body.style.maxHeight = '60vh';
+  body.style.overflowY = 'auto';
+
+  // load first page, then scroll to the item after loading
+  (async () => {
+    // need to find which page the similar item is on
+    // strategy: load page 1 first, then keep loading until found or exhausted
+    // simpler: just load page 1 and see if the item is there (most similar items are recent)
+    await loadArchive(1);
+
+    const target = document.getElementById('sug-' + dup.id);
+    if (target) {
+      target.classList.add('highlight');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => target.classList.remove('highlight'), 2000);
+    } else {
+      toast('相似建议在较早的存档中，请向下滚动查看更多');
+      // try loading more pages to find it
+      let p = 2;
+      while (hasMore && p <= 10) {
+        await loadArchive(p, true);
+        const t = document.getElementById('sug-' + dup.id);
+        if (t) {
+          t.classList.add('highlight');
+          t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => t.classList.remove('highlight'), 2000);
+          break;
+        }
+        p++;
+      }
+    }
+  })();
+});
+
+// ---- modal: skip & submit anyway ----
+$('#dupSkipBtn').addEventListener('click', async () => {
+  $('#dupModal').style.display = 'none';
+
+  const type = $('#sType').value.trim();
+  const author = $('#sAuthor').value.trim();
+  const content = $('#sContent').value.trim();
+  const dream = $('#sDream').value.trim();
+
+  // force submit bypassing dedup
+  const resp = await fetch('/api/suggestions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, author, content, dream, _force: true })
+  });
+  const data = await resp.json();
+  if (data.ok && !data.duplicate) {
+    toast('🎉 建议提交成功！');
+    $('#sType').value = '';
+    $('#sAuthor').value = '';
+    $('#sContent').value = '';
+    $('#sDream').value = '';
+    if ($('#archiveBody').classList.contains('show')) {
+      loadArchive(1);
+    } else {
+      totalCount++;
+      $('#archiveCount').textContent = totalCount;
+    }
+  }
+});
+
+// close modal on overlay click
+$('#dupModal').addEventListener('click', (e) => {
+  if (e.target === $('#dupModal')) {
+    $('#dupModal').style.display = 'none';
+    $('#submitBtn').disabled = false;
+    $('#submitBtn').textContent = '✨ 提交建议';
+  }
+});
+
+// ---- init ----
+fetch('/api/suggestions?page=1&page_size=1').then(r => r.json()).then(d => {
+  if (d.ok) $('#archiveCount').textContent = d.total;
+});
+</script>
+</body>
+</html>
