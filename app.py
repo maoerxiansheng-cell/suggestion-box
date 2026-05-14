@@ -6,6 +6,14 @@ from datetime import datetime, timezone, timedelta
 
 app = Flask(__name__, static_folder='static')
 
+# CORS support for cross-origin requests (TOY on B站 → PythonAnywhere API)
+@app.after_request
+def add_cors(response):
+    response.headers['Access-Control-Allow-Origin'] = '*'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+    response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+    return response
+
 DATABASE = 'suggestions.db'
 TZ = timezone(timedelta(hours=8))
 

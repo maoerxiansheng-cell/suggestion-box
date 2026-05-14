@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00A1D6"/>
+      <stop offset="100%" stop-color="#FB7299"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F9FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="url(#bg)" rx="24"/>
+
+  <!-- Decorative circles -->
+  <circle cx="100" cy="800" r="120" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="1100" cy="150" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="1050" cy="750" r="60" fill="rgba(255,255,255,0.1)"/>
+
+  <!-- White card -->
+  <rect x="200" y="200" width="800" height="500" rx="20" fill="url(#card)" filter="drop-shadow(0 8px 32px rgba(0,0,0,0.15))"/>
+
+  <!-- Icon -->
+  <rect x="550" y="240" width="100" height="100" rx="24" fill="url(#bg)"/>
+  <text x="600" y="305" text-anchor="middle" font-size="52">💡</text>
+
+  <!-- Title -->
+  <text x="600" y="400" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="bold" fill="#333">小建议 · 大改变</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="450" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#999">每一个想法，都可能让这里变得更好</text>
+
+  <!-- Features -->
+  <text x="600" y="520" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#666">
+    <tspan x="300" dy="0">📝 提交建议</tspan>
+    <tspan x="520" dy="0">🔍 智能查重</tspan>
+    <tspan x="740" dy="0">📋 建议存档</tspan>
+  </text>
+
+  <!-- Divider -->
+  <line x1="400" y1="560" x2="800" y2="560" stroke="#EEE" stroke-width="1"/>
+
+  <!-- Bottom text -->
+  <text x="600" y="610" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#AAA">说出你的想法，一起让它更好 ✨</text>
+</svg>
